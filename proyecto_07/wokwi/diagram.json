@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "author": "@electrodeuna",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 198.0,
+      "left": -165.9,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -14.0,
+      "left": -97.0,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pir1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v10.0",
+        "h95.3",
+        "v-151"
+      ]
+    ],
+    [
+      "pir1:OUT",
+      "esp:D27",
+      "gold",
+      [
+        "v22.0",
+        "h90.0",
+        "v-201.2"
+      ]
+    ],
+    [
+      "pir1:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v34.0",
+        "h124.7",
+        "v-165.5"
+      ]
+    ],
+    [
+      "bz1:2",
+      "esp:D26",
+      "orange",
+      [
+        "v31.0"
+      ]
+    ],
+    [
+      "bz1:1",
+      "esp:GND.1",
+      "black",
+      [
+        "v10.0",
+        "h-40.0",
+        "v-110",
+        "h235",
+        "v179"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

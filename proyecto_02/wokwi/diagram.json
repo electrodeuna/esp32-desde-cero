@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "author": "@electrodeuna",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 14.3,
+      "left": -98.8,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": 0.0,
+      "left": -147.0,
+      "attrs": {
+        "color": "limegreen"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 95.3,
+      "left": -98.8,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledY",
+      "top": 81.0,
+      "left": -147.0,
+      "attrs": {
+        "color": "yellow"
+      },
+      "rotate": 270
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 174.3,
+      "left": -98.8,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": 160.0,
+      "left": -147.0,
+      "attrs": {
+        "color": "red"
+      },
+      "rotate": 270
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D25",
+      "r3:2",
+      "green",
+      [
+        "h-25.0",
+        "v-71.3"
+      ]
+    ],
+    [
+      "r3:1",
+      "ledG:A",
+      "green",
+      []
+    ],
+    [
+      "esp:D26",
+      "r2:2",
+      "gold",
+      [
+        "h-35.0"
+      ]
+    ],
+    [
+      "r2:1",
+      "ledY:A",
+      "gold",
+      []
+    ],
+    [
+      "esp:D27",
+      "r1:2",
+      "red",
+      [
+        "h-25.0",
+        "v69.2"
+      ]
+    ],
+    [
+      "r1:1",
+      "ledR:A",
+      "red",
+      []
+    ],
+    [
+      "ledG:C",
+      "esp:GND.2",
+      "black",
+      [
+        "h8.0",
+        "v30.0",
+        "h-73.0",
+        "v175",
+        "h165",
+        "v-86"
+      ]
+    ],
+    [
+      "ledY:C",
+      "esp:GND.2",
+      "black",
+      [
+        "h8.0",
+        "v29.0",
+        "h-73.0",
+        "v95",
+        "h165",
+        "v-86"
+      ]
+    ],
+    [
+      "ledR:C",
+      "esp:GND.2",
+      "black",
+      [
+        "h8.0",
+        "v30.0",
+        "h-73.0",
+        "v15",
+        "h165",
+        "v-86"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

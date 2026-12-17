@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "author": "@electrodeuna",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -110.0,
+      "left": 150.0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 88.5,
+      "left": -240.0,
+      "attrs": {},
+      "rotate": 180
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v8.0",
+        "h-209",
+        "v182.5"
+      ]
+    ],
+    [
+      "pot1:SIG",
+      "esp:D34",
+      "green",
+      [
+        "v21.5",
+        "h-209",
+        "v73.1"
+      ]
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v31.5",
+        "h81",
+        "v255",
+        "h-169",
+        "v-86.5"
+      ]
+    ],
+    [
+      "servo1:PWM",
+      "esp:D13",
+      "orange",
+      []
+    ],
+    [
+      "servo1:V+",
+      "esp:VIN",
+      "red",
+      [
+        "h20.0",
+        "v9.5"
+      ]
+    ],
+    [
+      "servo1:GND",
+      "esp:GND.2",
+      "brown",
+      [
+        "h10.0",
+        "v13.5",
+        "h20",
+        "v-23"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

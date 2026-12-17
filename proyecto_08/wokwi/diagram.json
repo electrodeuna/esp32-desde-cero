@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "author": "@electrodeuna",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "us1",
+      "top": -150,
+      "left": 150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 76.0,
+      "left": 130.0,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 124.0,
+      "left": 100.7,
+      "attrs": {
+        "value": "2000"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -14.0,
+      "left": -67.0,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "us1:TRIG",
+      "esp:D19",
+      "blue",
+      [
+        "v127.7"
+      ]
+    ],
+    [
+      "us1:ECHO",
+      "r1:2",
+      "green",
+      [
+        "v137.2"
+      ]
+    ],
+    [
+      "r1:1",
+      "esp:D18",
+      "green",
+      []
+    ],
+    [
+      "r1:1",
+      "r2:1",
+      "green",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.1",
+      "black",
+      [
+        "v10.0",
+        "h-15.0",
+        "v-19.8"
+      ]
+    ],
+    [
+      "us1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v240.5",
+        "h-136.3",
+        "v-36"
+      ]
+    ],
+    [
+      "us1:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v15.5",
+        "h-301.3",
+        "v198.5"
+      ]
+    ],
+    [
+      "bz1:2",
+      "esp:D26",
+      "orange",
+      [
+        "v31.0"
+      ]
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      [
+        "v20.0",
+        "h-5.0",
+        "v59"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

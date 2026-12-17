@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "author": "@electrodeuna",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "soil1",
+      "top": -150,
+      "left": -100,
+      "attrs": {
+        "travelLength": "30"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 222.0,
+      "left": -103.0,
+      "attrs": {
+        "transistor": "pnp"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 310.7,
+      "left": -120.0,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 180
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump1",
+      "top": 256.0,
+      "left": -144.8,
+      "attrs": {
+        "color": "blue"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "soil1:SIG",
+      "esp:D32",
+      "green",
+      [
+        "h-21.0",
+        "v159.2"
+      ]
+    ],
+    [
+      "soil1:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "h-11.0",
+        "v-63.0",
+        "h245",
+        "v328.5"
+      ]
+    ],
+    [
+      "soil1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h18.0",
+        "v256.0"
+      ]
+    ],
+    [
+      "relay1:VCC",
+      "esp:VIN",
+      "red",
+      [
+        "v-31.5"
+      ]
+    ],
+    [
+      "relay1:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "v-41.0"
+      ]
+    ],
+    [
+      "relay1:IN",
+      "esp:D25",
+      "gold",
+      [
+        "v-98.7"
+      ]
+    ],
+    [
+      "relay1:COM",
+      "esp:VIN",
+      "red",
+      [
+        "v25.0",
+        "h31.0",
+        "v-170.5"
+      ]
+    ],
+    [
+      "relay1:NO",
+      "r1:1",
+      "red",
+      []
+    ],
+    [
+      "r1:2",
+      "pump1:A",
+      "red",
+      []
+    ],
+    [
+      "pump1:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v51.0",
+        "h247.8",
+        "v-200.0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
